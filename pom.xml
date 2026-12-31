@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>stackless</groupId>
+    <artifactId>stackless</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>stackless</name>
+    <description>Stackless coroutines and generators for Java 8, built on runtime class generation.
+        Access checks are bypassed with unsafe-accessor.</description>
+
+    <properties>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- The trusted lookup (MethodHandles.Lookup.IMPL_LOOKUP) and an unchecked
+             setAccessible: every bridge of the generated machines goes through it, so no
+             --add-opens, no open package and no security manager permission is needed. -->
+        <dependency>
+            <groupId>io.github.karlatemp</groupId>
+            <artifactId>unsafe-accessor</artifactId>
+            <version>1.7.0</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <sourceDirectory>src/main/java</sourceDirectory>
+        <testSourceDirectory>src/test/java</testSourceDirectory>
+    </build>
+</project>
